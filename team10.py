@@ -251,12 +251,19 @@ def get_kiwi():
     return Kiwi()
 
 def get_korean_font_path():
+    # 1. 프로젝트 폴더에 직접 NanumGothic.ttf를 넣은 경우 최우선 사용
+    local_font = os.path.join(os.path.dirname(__file__), "NanumGothic.ttf")
+    if os.path.exists(local_font):
+        return local_font
+
+    # 2. OS 및 리눅스 배포 서버(packages.txt 설치) 폰트 경로 탐색
     candidates = [
+        "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+        "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+        "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf",
         "C:/Windows/Fonts/malgun.ttf",
         "/System/Library/Fonts/AppleSDGothicNeo.ttc",
         "/System/Library/Fonts/Supplemental/AppleGothic.ttf",
-        "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
-        "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf",
     ]
     for path in candidates:
         if os.path.exists(path):
